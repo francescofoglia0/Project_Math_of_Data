@@ -92,7 +92,7 @@ def sdp_rounding(X, k, digits):
     remap_vec = remap_centers(assignment,k)
     centers_remap =np.zeros([k,k]); 
     for i in range(N):
-            assignment_remap[i] = remap_vec[int(assignment[i])]
+            assignment_remap[i] = remap_vec[int(assignment[i, 0])]
     for loc, map_ in enumerate(remap_vec):
         centers_remap[loc,:] = centers[int(map_),:]
     
@@ -151,7 +151,7 @@ def value_kmeans(points, labels):
 
 Problem = sio.loadmat('lib/part2/data/clustering_data.mat')
 C = np.double(Problem['C']) # euclidean distance matrix
-N = int(Problem['N']) # number of data points
+N = int(Problem['N'].item()) # number of data points
 k = Problem['k'] # number of clusters
 opt_val = Problem['opt_val'] # optimum value 
 images = Problem['images'] # images for visualization after clustering

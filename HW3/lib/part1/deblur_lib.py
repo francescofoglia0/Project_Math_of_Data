@@ -63,10 +63,10 @@ b = comp2real(vec(fft2(fftshift(x))))
 K1 = 17
 K2 = 17
 Indw = np.zeros([imsize1,imsize2])
-ind1 = np.int(imsize1/2-(K1+1)/2+1)
-ind2 = np.int(imsize1/2+(K1+1)/2)
-ind3 = np.int(imsize2/2-(K2+1)/2+1)
-ind4 = np.int(imsize2/2+(K2+1)/2)
+ind1 = int(imsize1/2-(K1+1)/2+1)
+ind2 = int(imsize1/2+(K1+1)/2)
+ind3 = int(imsize2/2-(K2+1)/2+1)
+ind4 = int(imsize2/2+(K2+1)/2)
 Indw[ind1:ind2,ind3:ind4] = 1
 #above, for implementational simplicity we assume K1 and K2 odd, even  
 #if they are even 1 pixel probably won't cause much trouble
@@ -95,7 +95,7 @@ BTop = lambda x: Bmat.T.dot(vec(x))
 # Compute and display wavelet coefficients of the original and blurred image
 l = coeffs_to_array(wavedec2(x, 'db1', level=4))[1]
 Cop = lambda x: waverec2(array_to_coeffs(mat(x),l,output_format='wavedec2'),'db1')
-CTop = lambda x: coeffs_to_array(wavedec2(x, 'db1', level=4))[0]
+CTop = lambda x: coeffs_to_array(wavedec2(x, 'db1', level=4))[0].ravel()
 
 # Define operators
 Aoper = lambda m,n,h: comp2real(1.0/sqrt(imsize)*n*vec(fft2(Cop(m))*fft2(Bop(h))))

@@ -6,6 +6,7 @@ dependencies = [
     "ipywidgets>=8.1.9",
     "matplotlib>=3.11.2",
     "numpy>=2.5.4",
+    "opencv-python-headless>=5.1.0.95",
     "pillow>=12.3.0",
     "pywavelets>=1.10.0",
     "scipy>=1.18.1",

@@ -7,13 +7,13 @@ def plot_func(cur_iter, feasibility1,feasibility2, objective, X, opt_val):
     plt.subplot(221)
     plt.loglog(cur_iter, feasibility1)#, 'go--', linewidth=2, markersize=12))
     plt.xlabel('iteration',fontsize=15)
-    plt.ylabel('$\|X1-1\|/1$',fontsize=15)
+    plt.ylabel(r'$\|X1-1\|/1$',fontsize=15)
     plt.grid(True)
 
     plt.subplot(222)
     plt.loglog(cur_iter, feasibility2)
     plt.xlabel('iteration',fontsize=15)
-    plt.ylabel('dist$(X, \mathbb{R}^{n}_+)$',fontsize=15)
+    plt.ylabel(r'dist$(X, \mathbb{R}^{n}_+)$',fontsize=15)
     plt.grid(True)
     plt.show()
 
@@ -39,7 +39,7 @@ def plot_comp(it, f1,f2, obj, opt_val):
     plt.loglog(it[0], f1[0], label='PD3O')#, 'go--', linewidth=2, markersize=12))
     plt.loglog(it[1], f1[1], label='HCGM')#, 'go--', linewidth=2, markersize=12))
     plt.xlabel('t (sec)',fontsize=15)
-    plt.ylabel('$\|X1-1\|/1$',fontsize=15)
+    plt.ylabel(r'$\|X1-1\|/1$',fontsize=15)
     plt.grid(True)
     
 
@@ -47,7 +47,7 @@ def plot_comp(it, f1,f2, obj, opt_val):
     plt.loglog(it[0], f2[0], label='PD3O' )
     plt.loglog(it[1], f2[1], label='HCGM' )
     plt.xlabel('t (sec)',fontsize=15)
-    plt.ylabel('dist$(X, \mathbb{R}^{n}_+)$',fontsize=15)
+    plt.ylabel(r'dist$(X, \mathbb{R}^{n}_+)$',fontsize=15)
     plt.grid(True)
 #     plt.legend()
 #     plt.savefig('feas_cluster.pdf')

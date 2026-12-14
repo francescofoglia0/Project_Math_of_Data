@@ -1,4 +1,4 @@
-""" Module to compute projections on the positive simplex or the L1-ball
+r""" Module to compute projections on the positive simplex or the L1-ball
 A positive simplex is a set X = { \mathbf{x} | \sum_i x_i = s, x_i \geq 0 }
 The (unit) L1-ball is the set X = { \mathbf{x} | || x ||_1 \leq 1 }
 Adrien Gaidon - INRIA - 2011
@@ -6,7 +6,7 @@ Adrien Gaidon - INRIA - 2011
 import numpy as np
 
 def euclidean_proj_simplex(v, s=1):
-    """ Compute the Euclidean projection on a positive simplex
+    r""" Compute the Euclidean projection on a positive simplex
     Solves the optimisation problem (using the algorithm from [1]):
         min_w 0.5 * || w - v ||_2^2 , s.t. \sum_i w_i = s, w_i >= 0 
     Parameters
@@ -34,7 +34,7 @@ def euclidean_proj_simplex(v, s=1):
     assert s > 0, "Radius s must be strictly positive (%d <= 0)" % s
     n, = v.shape  # will raise ValueError if v is not 1-D
     # check if we are already on the simplex
-    if v.sum() == s and np.alltrue(v >= 0):
+    if v.sum() == s and np.all(v >= 0):
         # best projection: itself!
         return v
     # get the array of cumulative sums of a sorted (decreasing) copy of v

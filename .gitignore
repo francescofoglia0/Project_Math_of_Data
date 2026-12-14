@@ -4,3 +4,7 @@ __pycache__/
 .venv/
 data/
 HW1/Homework1_425511_436345.zip
+# dataset scaricati automaticamente dai notebook
+cifar10/
+# zip di consegna
+HW*/Homework*.zip
